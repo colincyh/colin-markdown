@@ -1,0 +1,60 @@
+{
+  "name": "colin-markdown",
+  "productName": "ColinMarkdown",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Colin Markdown —— 本地 Markdown 文件夹预览器（jade 风格，独立实现）",
+  "author": "Colin",
+  "license": "MIT",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "node server.js",
+    "electron": "electron .",
+    "dist": "electron-builder --win portable",
+    "pack": "electron-builder --dir"
+  },
+  "dependencies": {
+    "@highlightjs/cdn-assets": "^11.13.0",
+    "highlight.js": "^11.13.0",
+    "katex": "^0.19.1",
+    "marked": "^18.4.4",
+    "mermaid": "^13.0.0"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "png-to-ico": "^3.0.2"
+  },
+  "build": {
+    "appId": "com.colin.markdown",
+    "productName": "ColinMarkdown",
+    "asar": true,
+    "directories": {
+      "output": "dist",
+      "buildResources": "electron"
+    },
+    "files": [
+      "app-server.js",
+      "server.js",
+      "electron/**/*",
+      "public/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "electron/icon.ico"
+    },
+    "portable": {
+      "artifactName": "ColinMarkdown.exe",
+      "requestExecutionLevel": "user"
+    }
+  }
+}
