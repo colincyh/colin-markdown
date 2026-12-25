@@ -33,7 +33,7 @@ npm run pack          :: 产物在 dist\win-unpacked\ColinMarkdown.exe
 把整个 `win-unpacked` 文件夹放到任意位置，运行一次 `ColinMarkdown.exe` 即可：
 
 - 桌面自动创建 `Colin Markdown` 快捷方式
-- `.md` 默认打开方式指向本软件（首次启动会清一次 `.md` 的 `UserChoice`，之后尊重你在系统里的更改）
+- `.md` 默认打开方式指向本软件（首次启动会清一次 `.md` 的 `UserChoice`，并把打开方式 MRU 排到第一；之后尊重你在系统里的更改）
 - 右键文件夹出现「用 Colin Markdown 打开」（Windows 11 在「显示更多选项」里）
 - 移动文件夹后运行一次 exe，会自动修正关联与快捷方式
 
@@ -52,6 +52,7 @@ node server.js "D:\你的\文档目录\README.md" --no-open
 | --- | --- |
 | `.md` 默认打开方式 | `HKCU\Software\Classes\.md` → `ColinMarkdown.md`；`HKCU\Software\Classes\ColinMarkdown.md\shell\open\command` → `"exe" "%1"` |
 | 右键文件夹 | `HKCU\Software\Classes\Directory\shell\ColinMarkdown` → `"exe" "%1"` |
+| `.md` 打开方式 MRU | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\FileExts\.md\OpenWithList` 把本程序排到 MRU 第一 |
 | 桌面快捷方式 | `%USERPROFILE%\Desktop\Colin Markdown.lnk` |
 
 **还原 / 卸载**：
